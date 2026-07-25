@@ -1,11 +1,3 @@
-// ============================================
-// BidsController.cs
-// Purpose: Handles all the logic for the Bidding/
-// Proposal system — submitting a bid (as a logged-in
-// Candidate), viewing bids for a job (Company only),
-// and hiring a winning bid (Company only).
-// ============================================
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +6,7 @@ using BidProposalSystem.Models;
 
 namespace BidProposalSystem.Controllers
 {
+    [Authorize(Roles = "Candidate")]
     public class BidsController : Controller
     {
         private readonly AppDbContext _context;
@@ -23,8 +16,7 @@ namespace BidProposalSystem.Controllers
             _context = context;
         }
 
-        // GET: /Bids/Submit/{id} — only logged-in Candidates can bid
-        [Authorize(Roles = "Candidate")]
+        // GET: /Bids/Submit/1
         [HttpGet]
         public async Task<IActionResult> Submit(int id)
         {
@@ -39,31 +31,37 @@ namespace BidProposalSystem.Controllers
         }
 
         // POST: /Bids/Submit
-        [Authorize(Roles = "Candidate")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Submit(Bid bid)
         {
-            // ------------------------------------------------
-            // The CandidateId is NEVER taken from the submitted
-            // form — it's read directly from the logged-in
-            // user's authentication cookie. This closes off any
-            // possibility of one candidate submitting a bid
-            // "as" another candidate by tampering with form data.
-            // ------------------------------------------------
-            var username = User.Identity?.Name;
-            var candidate = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+            if (!User.Identity?.IsAuthenticated ?? true)
+            {
+                return Challenge();
+            }
+
+            var candidateUsername = User.Identity?.Name;
+            if (string.IsNullOrEmpty(candidateUsername))
+            {
+                return Challenge();
+            }
+
+            var candidate = await _context.Users
+                .FirstOrDefaultAsync(u => u.Username == candidateUsername && u.Role == "Candidate");
+
             if (candidate == null)
             {
-                return Unauthorized();
+                return Forbid();
             }
+
             bid.CandidateId = candidate.Id;
+            bid.Candidate = candidate;
 
-            // Anti-spam rule: one bid per candidate per job.
-            bool alreadyBid = await _context.Bids
-                .AnyAsync(b => b.JobId == bid.JobId && b.CandidateId == bid.CandidateId);
+            var existingBids = await _context.Bids
+                .Where(b => b.JobId == bid.JobId && b.CandidateId == candidate.Id)
+                .ToListAsync();
 
-            if (alreadyBid)
+            if (existingBids.Any())
             {
                 ModelState.AddModelError("", "You have already submitted a proposal for this job.");
                 ViewBag.Job = await _context.Jobs.FindAsync(bid.JobId);
@@ -82,11 +80,30 @@ namespace BidProposalSystem.Controllers
             return RedirectToAction("Confirmation");
         }
 
-        [Authorize(Roles = "Candidate")]
-        public IActionResult Confirmation() => View();
+        private static string? GetInternIdentifier(Bid bid)
+        {
+            var candidateNames = new[] { "InternName", "BidderName", "Name", "ApplicantName", "FullName" };
+            var type = bid.GetType();
 
-        // GET: /Bids/CompanyView/{id} — Company only
-        [Authorize(Roles = "Company")]
+            foreach (var candidateName in candidateNames)
+            {
+                var property = type.GetProperty(candidateName);
+                if (property != null)
+                {
+                    return property.GetValue(bid)?.ToString();
+                }
+            }
+
+            return null;
+        }
+
+        // GET: /Bids/Confirmation
+        public IActionResult Confirmation()
+        {
+            return View();
+        }
+
+        // GET: /Bids/CompanyView/1
         public async Task<IActionResult> CompanyView(int id, string sortBy)
         {
             var job = await _context.Jobs.FindAsync(id);
@@ -95,12 +112,7 @@ namespace BidProposalSystem.Controllers
                 return NotFound();
             }
 
-            // Include(b => b.Candidate) eagerly loads each bid's
-            // linked User record, so the view can display the
-            // candidate's DisplayName without extra queries.
-            var bidsQuery = _context.Bids
-                .Include(b => b.Candidate)
-                .Where(b => b.JobId == id);
+            var bidsQuery = _context.Bids.Where(b => b.JobId == id);
 
             bidsQuery = sortBy switch
             {
@@ -114,8 +126,7 @@ namespace BidProposalSystem.Controllers
             return View(bids);
         }
 
-        // POST: /Bids/Hire/{id} — Company only
-        [Authorize(Roles = "Company")]
+        // POST: /Bids/Hire/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Hire(int id)
