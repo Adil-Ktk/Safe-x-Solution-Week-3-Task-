@@ -1,0 +1,37 @@
+@* ============================================
+   JobList.cshtml
+   Purpose: Shows all open jobs to a logged-in
+   Candidate. Each job has an "Apply" button that
+   links straight into the existing Submit Proposal
+   form (Bids/Submit/{id}).
+   ============================================ *@
+@model List<BidProposalSystem.Models.Job>
+@{
+    ViewData["Title"] = "Available Jobs";
+}
+
+<h1>Available Jobs</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No open jobs right now. Check back soon.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-2">
+        @foreach (var job in Model)
+        {
+            <div class="col">
+                <div class="dossier h-100 d-flex flex-column">
+                    <h4>@job.Title</h4>
+                    <p class="text-muted flex-grow-1">@job.Description</p>
+                    @* Links directly to the existing Submit Proposal
+                       form for this specific job's Id. *@
+                    <a asp-controller="Bids" asp-action="Submit" asp-route-id="@job.Id" class="btn btn-primary align-self-start">
+                        Apply
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+}

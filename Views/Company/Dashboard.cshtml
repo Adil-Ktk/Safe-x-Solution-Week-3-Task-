@@ -1,0 +1,24 @@
+@* ============================================
+   Dashboard.cshtml
+   Purpose: Company's landing page after login.
+   Two options: post a new job, or review applicants
+   on an existing job.
+   ============================================ *@
+@{
+    ViewData["Title"] = "Company Dashboard";
+}
+
+<h1>Company Dashboard</h1>
+<p class="text-muted">Welcome back, @User.FindFirst("DisplayName")?.Value</p>
+
+<div class="d-flex gap-4 mt-4">
+    <a asp-controller="Jobs" asp-action="Create" class="dossier text-decoration-none" style="width: 280px; padding: 2.5rem 1.5rem;">
+        <h4 style="color: var(--brass-bright);">Post a New Job</h4>
+        <p class="text-muted mb-0">Add a job for candidates to apply to</p>
+    </a>
+
+    <a asp-controller="Jobs" asp-action="SelectForReview" class="dossier text-decoration-none" style="width: 280px; padding: 2.5rem 1.5rem;">
+        <h4 style="color: var(--brass-bright);">View Applicants</h4>
+        <p class="text-muted mb-0">Review and hire from submitted proposals</p>
+    </a>
+</div>

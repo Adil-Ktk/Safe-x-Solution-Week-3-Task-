@@ -1,0 +1,35 @@
+@* ============================================
+   Create.cshtml
+   Purpose: Lets a logged-in Company account post a
+   new job. Replaces the manual SQL inserts we used
+   earlier for adding test jobs.
+   ============================================ *@
+@model BidProposalSystem.Models.Job
+@{
+    ViewData["Title"] = "Post a New Job";
+}
+
+<h1>Post a New Job</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <div asp-validation-summary="All"></div>
+    </div>
+}
+
+<div class="dossier mt-4" style="max-width: 600px;">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"><span class="field-index">01</span>Job Title</label>
+            <input asp-for="Title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"><span class="field-index">02</span>Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Post Job</button>
+    </form>
+</div>

@@ -1,0 +1,40 @@
+@* ============================================
+   Register.cshtml
+   Purpose: Self-registration form for Candidates.
+   The Role is set to "Candidate" entirely on the
+   server side (in AccountController) — there is no
+   role field here for the user to manipulate.
+   ============================================ *@
+@{
+    ViewData["Title"] = "Register as Candidate";
+}
+
+<h1>Register as a Candidate</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <div asp-validation-summary="All"></div>
+    </div>
+}
+
+<div class="dossier mt-4" style="max-width: 400px;">
+    <form asp-action="Register" method="post">
+        <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input name="displayName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Choose a Username</label>
+            <input name="username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Choose a Password</label>
+            <input name="password" type="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+    <p class="mt-3 text-muted">
+        Already have an account? <a asp-action="CandidateLogin">Log in</a>
+    </p>
+</div>

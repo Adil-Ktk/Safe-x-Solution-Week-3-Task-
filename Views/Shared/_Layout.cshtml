@@ -1,0 +1,121 @@
+﻿@* ============================================
+   _Layout.cshtml
+   Purpose: The shared page shell used by every view
+   in the app — header/navbar, footer, and script/style
+   includes. @RenderBody() is where each individual
+   view's content gets inserted.
+   ============================================ *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BidProposalSystem</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @* Our custom "Ledger/Dossier" theme, loaded after Bootstrap
+       so its rules take priority over Bootstrap's defaults. *@
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BidProposalSystem.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">BidProposalSystem</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                    @* ------------------------------------------------
+                       Left side of the navbar: Home link, plus role-
+                       specific links that only appear once someone
+                       is logged in as that particular role. "User"
+                       here refers to the current request's logged-in
+                       identity, read from the authentication cookie.
+                       ------------------------------------------------ *@
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        @if (User.IsInRole("Company"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Company" asp-action="Dashboard">Dashboard</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Candidate"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Jobs" asp-action="JobList">Browse Jobs</a>
+                            </li>
+                        }
+                    </ul>
+
+                    @* ------------------------------------------------
+                       Right side of the navbar: authentication status.
+                       If someone is logged in, show their display name,
+                       their role, and a Logout button. If not, show
+                       links to both login pages (Company / Candidate).
+                       ------------------------------------------------ *@
+                    <ul class="navbar-nav">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item d-flex align-items-center me-3">
+                                @* DisplayName and Role were stored as claims
+                                   inside the auth cookie when the user logged
+                                   in (see AccountController.SignInUser). *@
+                                <span class="text-muted">
+                                    @User.FindFirst("DisplayName")?.Value
+                                    (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                @* Logout is a POST (not a plain link) so it can't be
+                                   triggered accidentally by a search engine crawler
+                                   or a stray GET request, and so it carries the
+                                   anti-forgery token expected by AccountController. *@
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="btn btn-sm sort-tab">Log Out</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="CompanyLogin">Company Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="CandidateLogin">Candidate Login</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @* Every individual view's content is injected here. *@
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - BidProposalSystem - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

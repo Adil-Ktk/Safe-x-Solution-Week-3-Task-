@@ -1,0 +1,32 @@
+﻿@* ============================================
+   Index.cshtml (Home)
+   Purpose: Landing page — the very first thing anyone
+   sees. Two large buttons split the experience into
+   the Company flow and the Candidate flow.
+   ============================================ *@
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="text-center mt-5">
+    <h1>SafeX Freelancing Platform</h1>
+    <p class="text-muted lead">Bidding &amp; Proposal System</p>
+
+    <div class="d-flex justify-content-center gap-4 mt-5">
+
+        @* Company card — leads straight to the Company-only login,
+           since there's no public registration for this role. *@
+        <a asp-controller="Account" asp-action="CompanyLogin" class="dossier text-decoration-none" style="width: 280px; padding: 2.5rem 1.5rem;">
+            <h3 style="color: var(--brass-bright);">I'm a Company</h3>
+            <p class="text-muted mb-0">Post jobs and review proposals</p>
+        </a>
+
+        @* Candidate card — leads to Candidate login, which itself
+           links onward to Register for new users. *@
+        <a asp-controller="Account" asp-action="CandidateLogin" class="dossier text-decoration-none" style="width: 280px; padding: 2.5rem 1.5rem;">
+            <h3 style="color: var(--brass-bright);">I'm a Candidate</h3>
+            <p class="text-muted mb-0">Browse jobs and submit proposals</p>
+        </a>
+
+    </div>
+</div>

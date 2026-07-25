@@ -1,0 +1,84 @@
+@* ============================================
+   CompanyView.cshtml
+   Purpose: Shows all bids submitted for a specific
+   job. Candidate names now come from the linked
+   User account (bid.Candidate), not free text.
+   ============================================ *@
+@model List<BidProposalSystem.Models.Bid>
+@{
+    var job = ViewBag.Job as BidProposalSystem.Models.Job;
+    ViewData["Title"] = "Bid Comparison";
+}
+
+<h1>Bids for: @job?.Title</h1>
+
+@if (job?.IsClosed == true)
+{
+    <div class="alert alert-secondary">This job is closed. A winning bid has already been hired.</div>
+}
+
+<div class="mb-3">
+    <span class="me-2 text-muted">Sort by:</span>
+    <a asp-action="CompanyView" asp-route-id="@job?.Id" asp-route-sortBy="date" class="btn btn-sm sort-tab">Newest</a>
+    <a asp-action="CompanyView" asp-route-id="@job?.Id" asp-route-sortBy="budget" class="btn btn-sm sort-tab">Budget</a>
+    <a asp-action="CompanyView" asp-route-id="@job?.Id" asp-route-sortBy="timeline" class="btn btn-sm sort-tab">Timeline</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No proposals submitted yet for this job.</p>
+}
+else
+{
+    <table class="table table-bordered table-hover ledger-table">
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Budget</th>
+                <th>Timeline</th>
+                <th>Cover Letter</th>
+                <th>Portfolio</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bid in Model)
+            {
+                <tr>
+                    @* bid.Candidate is loaded via .Include() in the
+                       controller, so DisplayName is available here
+                       without an extra database call. *@
+                    <td>@bid.Candidate.DisplayName</td>
+                    <td class="ledger-num">$@bid.ExpectedBudget</td>
+                    <td>@bid.EstimatedTimeline</td>
+                    <td>@(bid.CoverLetter.Length > 60 ? bid.CoverLetter.Substring(0, 60) + "..." : bid.CoverLetter)</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(bid.PortfolioLink))
+                        {
+                            <a href="@bid.PortfolioLink" target="_blank">View</a>
+                        }
+                    </td>
+                    <td>
+                        <span class="stamp stamp-@(bid.Status.ToString().ToLower())">
+                            @bid.Status
+                        </span>
+                    </td>
+                    <td class="ledger-num">@bid.SubmittedAt.ToLocalTime().ToString("g")</td>
+                    <td>
+                        @if (job?.IsClosed == false && bid.Status == BidProposalSystem.Models.BidStatus.Pending)
+                        {
+                            <form asp-action="Hire" asp-route-id="@bid.Id" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-primary"
+                                        onclick="return confirm('Hire this candidate? This will reject all other bids and close the job.');">
+                                    Hire
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

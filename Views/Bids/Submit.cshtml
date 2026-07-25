@@ -1,0 +1,57 @@
+@* ============================================
+   Submit.cshtml
+   Purpose: Displays the "Submit Proposal" form for
+   a specific job. The candidate's identity comes
+   from their login session, not a typed field.
+   ============================================ *@
+@model BidProposalSystem.Models.Bid
+@{
+    var job = ViewBag.Job as BidProposalSystem.Models.Job;
+    ViewData["Title"] = "Submit Proposal";
+}
+
+<h1>Submit a Proposal</h1>
+<h4 class="text-muted">For: @job?.Title</h4>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <div asp-validation-summary="All"></div>
+    </div>
+}
+
+<div class="dossier mt-4">
+    <form asp-action="Submit" asp-route-id="" method="post">
+        <input type="hidden" asp-for="JobId" value="@job?.Id" />
+
+        @* No "Your Name" field anymore — CandidateId is set
+           server-side in BidsController from the logged-in user. *@
+
+        <div class="mb-3">
+            <label asp-for="CoverLetter" class="form-label"><span class="field-index">01</span>Cover Letter</label>
+            <textarea asp-for="CoverLetter" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EstimatedTimeline" class="form-label"><span class="field-index">02</span>Estimated Timeline</label>
+            <input asp-for="EstimatedTimeline" class="form-control" placeholder="e.g. 5 days" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ExpectedBudget" class="form-label"><span class="field-index">03</span>Expected Budget ($)</label>
+            <input asp-for="ExpectedBudget" type="number" step="0.01" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PortfolioLink" class="form-label"><span class="field-index">04</span>Portfolio Link</label>
+            <input asp-for="PortfolioLink" class="form-control" placeholder="https://..." />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PreviousProjects" class="form-label"><span class="field-index">05</span>Previous Projects</label>
+            <textarea asp-for="PreviousProjects" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Proposal</button>
+    </form>
+</div>

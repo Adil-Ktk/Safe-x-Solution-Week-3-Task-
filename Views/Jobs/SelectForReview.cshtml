@@ -1,0 +1,53 @@
+@* ============================================
+   SelectForReview.cshtml
+   Purpose: Lets the Company pick which job's
+   applicants they want to review. Clicking a job
+   goes to the existing Bids/CompanyView page for
+   that job's Id.
+   ============================================ *@
+@model List<BidProposalSystem.Models.Job>
+@{
+    ViewData["Title"] = "Select a Job to Review";
+}
+
+<h1>Select a Job to Review</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No jobs posted yet.</p>
+}
+else
+{
+    <table class="table table-bordered table-hover ledger-table mt-3">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var job in Model)
+            {
+                <tr>
+                    <td>@job.Title</td>
+                    <td>
+                        @if (job.IsClosed)
+                        {
+                            <span class="stamp stamp-rejected">CLOSED</span>
+                        }
+                        else
+                        {
+                            <span class="stamp stamp-pending">OPEN</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-controller="Bids" asp-action="CompanyView" asp-route-id="@job.Id" class="btn btn-sm btn-primary">
+                            View Applicants
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

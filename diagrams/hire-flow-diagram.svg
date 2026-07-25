@@ -1,0 +1,66 @@
+<svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect width="1000" height="640" fill="#0E1B19"/>
+  <text x="500" y="45" fill="#ECE7DD" font-size="24" font-weight="700" text-anchor="middle" font-family="Georgia, serif">The Hire Decision — How Bid Status Changes</text>
+  <text x="500" y="68" fill="#7C9186" font-size="13" text-anchor="middle">What happens the moment a company clicks "Hire" on one proposal</text>
+
+  <!-- Starting state: multiple pending bids -->
+  <text x="500" y="110" fill="#E0B563" font-size="14" font-weight="700" text-anchor="middle">Before Hire — Job is Open</text>
+
+  <rect x="80" y="130" width="230" height="70" rx="6" fill="#16302C" stroke="#C99A44" stroke-width="1.5"/>
+  <text x="195" y="155" fill="#ECE7DD" font-size="13" text-anchor="middle" font-weight="700">Ali Raza</text>
+  <rect x="145" y="165" width="100" height="22" rx="3" fill="none" stroke="#C99A44" stroke-width="1.5" transform="rotate(-3 195 176)"/>
+  <text x="195" y="181" fill="#C99A44" font-size="10" text-anchor="middle" font-family="'JetBrains Mono', monospace" transform="rotate(-3 195 176)">PENDING</text>
+
+  <rect x="380" y="130" width="230" height="70" rx="6" fill="#16302C" stroke="#C99A44" stroke-width="1.5"/>
+  <text x="495" y="155" fill="#ECE7DD" font-size="13" text-anchor="middle" font-weight="700">Sara Khan</text>
+  <rect x="445" y="165" width="100" height="22" rx="3" fill="none" stroke="#C99A44" stroke-width="1.5" transform="rotate(-3 495 176)"/>
+  <text x="495" y="181" fill="#C99A44" font-size="10" text-anchor="middle" font-family="'JetBrains Mono', monospace" transform="rotate(-3 495 176)">PENDING</text>
+
+  <rect x="680" y="130" width="230" height="70" rx="6" fill="#16302C" stroke="#C99A44" stroke-width="1.5"/>
+  <text x="795" y="155" fill="#ECE7DD" font-size="13" text-anchor="middle" font-weight="700">Zain Ahmed</text>
+  <rect x="745" y="165" width="100" height="22" rx="3" fill="none" stroke="#C99A44" stroke-width="1.5" transform="rotate(-3 795 176)"/>
+  <text x="795" y="181" fill="#C99A44" font-size="10" text-anchor="middle" font-family="'JetBrains Mono', monospace" transform="rotate(-3 795 176)">PENDING</text>
+
+  <!-- The trigger -->
+  <rect x="330" y="240" width="340" height="50" rx="25" fill="#C99A44"/>
+  <text x="500" y="272" fill="#0E1B19" font-size="15" font-weight="700" text-anchor="middle">Company clicks "Hire" on Sara Khan</text>
+
+  <line x1="195" y1="200" x2="450" y2="240" stroke="#7C9186" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="495" y1="200" x2="500" y2="240" stroke="#7C9186" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="795" y1="200" x2="550" y2="240" stroke="#7C9186" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <line x1="500" y1="290" x2="500" y2="330" stroke="#C99A44" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- After state -->
+  <text x="500" y="360" fill="#E0B563" font-size="14" font-weight="700" text-anchor="middle">After Hire — Job is Closed</text>
+
+  <rect x="80" y="380" width="230" height="70" rx="6" fill="#16302C" stroke="#A8462F" stroke-width="1.5"/>
+  <text x="195" y="405" fill="#ECE7DD" font-size="13" text-anchor="middle" font-weight="700">Ali Raza</text>
+  <rect x="145" y="415" width="100" height="22" rx="3" fill="none" stroke="#A8462F" stroke-width="1.5" transform="rotate(-3 195 426)"/>
+  <text x="195" y="431" fill="#A8462F" font-size="10" text-anchor="middle" font-family="'JetBrains Mono', monospace" transform="rotate(-3 195 426)">REJECTED</text>
+
+  <rect x="380" y="380" width="230" height="70" rx="6" fill="#16302C" stroke="#4C7A5A" stroke-width="2"/>
+  <text x="495" y="405" fill="#ECE7DD" font-size="13" text-anchor="middle" font-weight="700">Sara Khan</text>
+  <rect x="445" y="415" width="100" height="22" rx="3" fill="#4C7A5A" stroke="#4C7A5A" stroke-width="1.5" transform="rotate(-3 495 426)"/>
+  <text x="495" y="431" fill="#0E1B19" font-size="10" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', monospace" transform="rotate(-3 495 426)">ACCEPTED</text>
+
+  <rect x="680" y="380" width="230" height="70" rx="6" fill="#16302C" stroke="#A8462F" stroke-width="1.5"/>
+  <text x="795" y="405" fill="#ECE7DD" font-size="13" text-anchor="middle" font-weight="700">Zain Ahmed</text>
+  <rect x="745" y="415" width="100" height="22" rx="3" fill="none" stroke="#A8462F" stroke-width="1.5" transform="rotate(-3 795 426)"/>
+  <text x="795" y="431" fill="#A8462F" font-size="10" text-anchor="middle" font-family="'JetBrains Mono', monospace" transform="rotate(-3 795 426)">REJECTED</text>
+
+  <!-- Job closed note -->
+  <rect x="300" y="480" width="400" height="50" rx="6" fill="#16302C" stroke="#1F3E38"/>
+  <text x="500" y="510" fill="#ECE7DD" font-size="12" text-anchor="middle">Job.IsClosed is also set to <tspan fill="#E0B563" font-weight="700">true</tspan> — no further bids accepted</text>
+
+  <!-- Code note -->
+  <rect x="80" y="555" width="840" height="60" rx="6" fill="#16302C" stroke="#1F3E38"/>
+  <text x="100" y="578" fill="#E0B563" font-size="12" font-weight="700">In code (BidsController.Hire):</text>
+  <text x="100" y="598" fill="#B9C2BE" font-size="11" font-family="'JetBrains Mono', monospace">All bids for the job are looped through in one transaction — the clicked bid becomes Accepted, every other becomes Rejected, then Job.IsClosed = true.</text>
+
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="5" refY="8" orient="auto">
+      <path d="M0,0 L10,0 L5,8 Z" fill="#C99A44"/>
+    </marker>
+  </defs>
+</svg>
