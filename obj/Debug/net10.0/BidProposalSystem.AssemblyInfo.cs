@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BidProposalSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+071d39b7e72e6f8acef06f114bb439111caded66")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2b038cfe5e81e5e019c7c07e61d6df95969a6759")]
 [assembly: System.Reflection.AssemblyProductAttribute("BidProposalSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BidProposalSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

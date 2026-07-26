@@ -6,7 +6,6 @@ using BidProposalSystem.Models;
 
 namespace BidProposalSystem.Controllers
 {
-    [Authorize(Roles = "Candidate")]
     public class BidsController : Controller
     {
         private readonly AppDbContext _context;
@@ -17,6 +16,7 @@ namespace BidProposalSystem.Controllers
         }
 
         // GET: /Bids/Submit/1
+        [Authorize(Roles = "Candidate")]
         [HttpGet]
         public async Task<IActionResult> Submit(int id)
         {
@@ -80,30 +80,15 @@ namespace BidProposalSystem.Controllers
             return RedirectToAction("Confirmation");
         }
 
-        private static string? GetInternIdentifier(Bid bid)
-        {
-            var candidateNames = new[] { "InternName", "BidderName", "Name", "ApplicantName", "FullName" };
-            var type = bid.GetType();
-
-            foreach (var candidateName in candidateNames)
-            {
-                var property = type.GetProperty(candidateName);
-                if (property != null)
-                {
-                    return property.GetValue(bid)?.ToString();
-                }
-            }
-
-            return null;
-        }
-
         // GET: /Bids/Confirmation
+        [Authorize(Roles = "Candidate")]
         public IActionResult Confirmation()
         {
             return View();
         }
 
         // GET: /Bids/CompanyView/1
+        [Authorize(Roles = "Company")]
         public async Task<IActionResult> CompanyView(int id, string sortBy)
         {
             var job = await _context.Jobs.FindAsync(id);
@@ -112,7 +97,9 @@ namespace BidProposalSystem.Controllers
                 return NotFound();
             }
 
-            var bidsQuery = _context.Bids.Where(b => b.JobId == id);
+            var bidsQuery = _context.Bids
+                .Include(b => b.Candidate)
+                .Where(b => b.JobId == id);
 
             bidsQuery = sortBy switch
             {
@@ -127,6 +114,7 @@ namespace BidProposalSystem.Controllers
         }
 
         // POST: /Bids/Hire/5
+        [Authorize(Roles = "Company")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Hire(int id)
