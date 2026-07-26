@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using BidProposalSystem.Data;
 using BidProposalSystem.Models;
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args);   //this creates a "builder" object that we can use to configure our web application, including services, middleware, and other settings.
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -41,7 +41,7 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure the HTTP request pipeline. 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
